@@ -12,6 +12,7 @@ import {
   User,
   ChevronDown,
 } from "lucide-react";
+import Link from "next/link";
 
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,7 +39,7 @@ export default function Portfolio() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
       {/* Navigation */}
       <nav
         className={`fixed w-full z-50 transition-all duration-300 ${
@@ -49,8 +50,8 @@ export default function Portfolio() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex-shrink-0">
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <div className="shrink-0">
+              <h1 className="text-2xl font-bold bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Saliman Adekunle
               </h1>
             </div>
@@ -123,17 +124,17 @@ export default function Portfolio() {
         id="home"
         className="min-h-screen flex items-center justify-center relative overflow-hidden"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-pink-600/20"></div>
+        <div className="absolute inset-0 bg-linear-to-br from-purple-600/20 to-pink-600/20"></div>
         <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse mb-8">
-            <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-8">
+            <div className="w-32 h-32 mx-auto rounded-full bg-linear-to-r from-purple-400 to-pink-400 flex items-center justify-center mb-8">
               <Code size={48} className="text-white" />
             </div>
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
             Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Saliman
             </span>
           </h1>
@@ -144,7 +145,7 @@ export default function Portfolio() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <button className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-all shadow-lg">
+            <button className="bg-linear-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-all shadow-lg">
               View My Work
             </button>
             <button className="border-2 border-purple-400 text-purple-400 px-8 py-3 rounded-full hover:bg-purple-400 hover:text-white transition-all">
@@ -169,7 +170,7 @@ export default function Portfolio() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               About{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Me
               </span>
             </h2>
@@ -242,7 +243,7 @@ export default function Portfolio() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               My{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Skills
               </span>
             </h2>
@@ -265,7 +266,7 @@ export default function Portfolio() {
                 </div>
                 <div className="w-full bg-slate-700 rounded-full h-2">
                   <div
-                    className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full"
+                    className="bg-linear-to-r from-purple-500 to-pink-500 h-2 rounded-full"
                     style={{
                       width: `${skill.level}%`,
                       animationDelay: `${index * 0.1}s`,
@@ -284,7 +285,7 @@ export default function Portfolio() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               Featured{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Projects
               </span>
             </h2>
@@ -297,7 +298,7 @@ export default function Portfolio() {
                 key={project}
                 className="bg-slate-800/50 rounded-xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all group"
               >
-                <div className="h-48 bg-gradient-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center">
+                <div className="h-48 bg-linear-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center">
                   <Briefcase
                     size={48}
                     className="text-purple-400 group-hover:scale-110 transition-transform"
@@ -339,7 +340,7 @@ export default function Portfolio() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Let's{" "}
-            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Connect
             </span>
           </h2>
@@ -348,9 +349,9 @@ export default function Portfolio() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-full hover:scale-105 transition-all shadow-lg flex items-center justify-center gap-2">
+            <Link href="/contact" className="bg-linear-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-full hover:scale-105 transition-all shadow-lg flex items-center justify-center gap-2">
               <Mail size={20} /> Get In Touch
-            </button>
+            </Link>
 
             <button className="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-full hover:bg-purple-400 hover:text-white transition-all flex items-center justify-center gap-2">
               <Github size={20} /> View GitHub
