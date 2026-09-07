@@ -145,12 +145,12 @@ export default function Portfolio() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <button className="bg-linear-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-all shadow-lg">
+            <Link href="#projects" className="bg-linear-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-all shadow-lg">
               View My Work
-            </button>
-            <button className="border-2 border-purple-400 text-purple-400 px-8 py-3 rounded-full hover:bg-purple-400 hover:text-white transition-all">
+            </Link>
+            <Link href="#" className="border-2 border-purple-400 text-purple-400 px-8 py-3 rounded-full hover:bg-purple-400 hover:text-white transition-all">
               Download CV
-            </button>
+            </Link>
           </div>
 
           <div className="animate-bounce">

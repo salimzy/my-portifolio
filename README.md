@@ -1,5 +1,55 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+##Project structure
+
+/app
+   /admin
+      /login
+      /projects
+         /new
+         /[id]
+   /projects
+      /[slug]
+   /api
+      /auth
+      /projects
+         route.js  (POST, PUT, DELETE, GET)
+
+##  
+```sql 
+ {
+  id: string,
+  title: string,
+  slug: string,
+  description: string,
+  techStack: string[],
+  imageUrl: string,
+  githubUrl?: string,
+  liveUrl?: string,
+  createdAt: Date,
+  updatedAt: Date
+}
+
+```
+## end points
+
+Your CMS needs CRUD APIs.
+```
+POST /api/projects
+Create project
+
+PUT /api/projects/:id
+Update
+
+DELETE /api/projects/:id
+Delete
+
+GET /api/projects
+List
+
+GET /api/projects/:slug
+```
+
 ## Getting Started
 
 First, run the development server:
@@ -31,6 +81,8 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
+
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
