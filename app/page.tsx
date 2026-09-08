@@ -186,9 +186,9 @@ export default function Portfolio() {
             <Link href="#projects" className="bg-linear-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full hover:scale-105 transition-all shadow-lg">
               View My Work
             </Link>
-            <Link href="https://docs.google.com/document/d/1C3E_BGjFfxOdnSSR4JapO_4NYolF6qwQFxJwBAHQGb4/edit?usp=sharing" className="border-2 border-purple-400 text-purple-400 px-8 py-3 rounded-full hover:bg-purple-400 hover:text-white transition-all">
+            <a href="https://docs.google.com/document/d/1C3E_BGjFfxOdnSSR4JapO_4NYolF6qwQFxJwBAHQGb4/edit?usp=sharing" className="border-2 border-purple-400 text-purple-400 px-8 py-3 rounded-full hover:bg-purple-400 hover:text-white transition-all">
               Download CV
-            </Link>
+            </a>
           </div>
 
           <div className="animate-bounce">
@@ -396,9 +396,9 @@ export default function Portfolio() {
               <Mail size={20} /> Get In Touch
             </Link>
 
-            <Link href="https://github.com/salimzy"className="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-full hover:bg-purple-400 hover:text-white transition-all flex items-center justify-center gap-2">
+            <a href="https://github.com/salimzy"className="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-full hover:bg-purple-400 hover:text-white transition-all flex items-center justify-center gap-2">
               <Github size={20} /> View GitHub
-            </Link>
+            </a>
           </div>
         </div>
       </section>
