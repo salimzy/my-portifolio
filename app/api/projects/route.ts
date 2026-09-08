@@ -1,26 +1,14 @@
+import { PrismaClient } from "@prisma/client";
 
-import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@/lib/auth';
-import { headers } from 'next/headers';
+const prisma = new PrismaClient();
 
-export async function POST(req: Request) {
-  const session = await auth.api.getSession({
-    headers: headers(),
-  });
-
-  if (!session?.user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+export default async function handler(req,res) {
+  try {
+    const projects = await prisma.project.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    res.status(200).json(projects);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch projects" });
   }
-
-  const data = await req.json();
-
-  const portfolio = await prisma.projects.create({
-    data: {
-      ...data,
-      userId: session.user.id,
-    },
-  });
-
-  return NextResponse.json(portfolio);
 }

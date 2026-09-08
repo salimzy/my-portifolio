@@ -6,7 +6,7 @@ import { getSession } from '@/lib/get-session';
 export default async function PortfolioListPage() {
   const session = await getSession();
 
-  const portfolios = await prisma.portfolio.findMany({
+  const portfolios = await prisma.project.findMany({
     orderBy: { createdAt: 'desc' },
     include: {
       user: {

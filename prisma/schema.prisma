@@ -22,7 +22,7 @@ model User {
 
   accounts   Account[]
   sessions   Session[]
-  portfolios Portfolio[] // ✅ ADD THIS
+  projects Project[] // ✅ ADD THIS
 }
 
 model Account {
@@ -60,4 +60,11 @@ model Project {
   userId      String
   user        User     @relation(fields: [userId], references: [id])
   createdAt   DateTime @default(now())
+}
+model ContactMessage {
+  id      Int      @id @default(autoincrement())
+  name    String
+  email   String
+  message String
+  createdAt DateTime @default(now())
 }

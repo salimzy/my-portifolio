@@ -22,7 +22,7 @@ export default function PortfolioEditForm({ initialData, onSubmit }: Props) {
   const [form, setForm] = useState<PortfolioFormData>(initialData);
   const [techInput, setTechInput] = useState('');
   const [loading, setLoading] = useState(false);
-
+const [id] =form.slug
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -50,22 +50,18 @@ export default function PortfolioEditForm({ initialData, onSubmit }: Props) {
     e.preventDefault();
     setLoading(true);
     await onSubmit(form);
+    updatePortfolio(form)
     setLoading(false);
   };
-/**
- *  async function updatePortfolio(data: PortfolioFormData) {
-    await fetch('/api/portfolio/1', {
+ async function updatePortfolio(data: PortfolioFormData) {
+    await fetch('/api/projects/', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
   }
 
- * 
- * 
- * 
- * 
- * */ 
+
   return (
     <>
    <Sidebar/>

@@ -1,11 +1,18 @@
  "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { redirect, usePathname } from "next/navigation";
+import prisma from "@/lib/auth"
+// import auth from "@/lib/auth"
 
-
-export default function Sidebar() {
+export default async function Sidebar() {
   const pathname = usePathname();
+   const session = await prisma.auth.api.getSession();
+const user =session.user;
+  if (!session?.user) {
+    redirect('/login');
+  }
+
   /*
   ['Dashboard', 'Marketplace', 'Categories',
    'My Products', 'Orders',
@@ -23,7 +30,7 @@ export default function Sidebar() {
     return (
         <aside className="w-64 p-6 border-r border-slate-700/50 glass overflow-y-auto">
         <h1 className="text-2xl font-bold gradient-text">DigitalHub</h1>
-        <p className="text-xs text-slate-400 mb-8">Premium Marketplace</p>
+        <p className="text-xs text-slate-400 mb-8">Premium Marketplace { user.name}</p>
 
         <nav className=" space-y-2 flex flex-col text-sm">
           {nav.map(

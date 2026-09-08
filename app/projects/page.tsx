@@ -8,7 +8,7 @@ import { Key, ReactElement, JSXElementConstructor, ReactNode, ReactPortal } from
 export default async function ProjectsPage() {
   const session = await getSession();
 
-  const projects = await prisma.portfolio.findMany({
+  const projects = await prisma.project.findMany({
     orderBy: { createdAt: 'desc' },
     include: {
       user: {
@@ -53,10 +53,9 @@ export default async function ProjectsPage() {
                 <div className="relative h-48 w-full">
                   <Image
                     src={project.imageUrl}
-                    // alt={project.title}
+                 
                     fill
-                    className="rounded-t-2xl object-cover"
-                  />
+                    className="rounded-t-2xl object-cover" alt=''                 />
                 </div>
 
                 <div className="space-y-3 p-5">

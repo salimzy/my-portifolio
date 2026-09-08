@@ -13,6 +13,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,7 +38,44 @@ export default function Portfolio() {
     { name: "Alpine.js", level: 75 },
     { name: "jQuery", level: 85 },
   ];
-
+  
+  const projects = [
+  {id:1,
+  title:'Blog website',
+  tags:['laravel','alpinejs','tailwindcss','livewire','filament php'],
+  url:'https://github.com/salimzy/laravel-blog',
+  image:"https://i.ibb.co/LXqPCT4Z/deepseek-svg-20260801-835f4e.png",
+  description:' A full-featured web application built with Laravel & livewire'
+},
+{
+  id:2,
+  title:'mini Ecommerce website',
+  tags:['laravel','tailwindcss','vuejs','vite'],
+  url:'https://github.com/salimzy/laravel-ecommerce',
+  image:"https://i.ibb.co/LXqPCT4Z/deepseek-svg-20260801-835f4e.png",
+  description:' A full-featured E-commerce web application built with Laravel & vuejs'},
+{id:3,
+  title:'AquacoinX ecommerce website',
+  tags:['html','css','javascript'],
+  url:'https://github.com/salimzy/aquacoins-gasfee',
+  image:"https://i.ibb.co/LXqPCT4Z/deepseek-svg-20260801-835f4e.png",
+  description:' A mini-featured Ecommerce web application built with Html & css on top blockchain technology  withspin to win reward game'
+},
+{id:4,
+  title:'laravel forum website',
+  tags:['laravel','tailwindcss','livewire'],
+  url:'https://github.com/salimzy/laravel-forum',
+  image:"https://i.ibb.co/LXqPCT4Z/deepseek-svg-20260801-835f4e.png",
+  description:' A mini-featured forum web application built with laravel,livewire,tailwindcss, and filament'
+},
+{id:5,
+  title:'laravel LMS  website',
+  tags:['tailwindcss','livewire','laravel'],
+  url:'https://github.com/salimzy/LMS',
+  image:"https://i.ibb.co/LXqPCT4Z/deepseek-svg-20260801-835f4e.png",
+  description:' A mini-featured learning management system web application built with laravel & livewire'
+},
+  ]
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
       {/* Navigation */}
@@ -201,13 +239,13 @@ export default function Portfolio() {
               </p>
 
               <div className="flex space-x-4 mt-8">
-                <a href="#" className="text-purple-400 hover:text-purple-300">
+                <a href="https://github.com/salimzy" className="text-purple-400 hover:text-purple-300">
                   <Github size={24} />
                 </a>
-                <a href="#" className="text-purple-400 hover:text-purple-300">
+                <a href="https://linkedin/u/saliman-adekunle" className="text-purple-400 hover:text-purple-300">
                   <Linkedin size={24} />
                 </a>
-                <a href="#" className="text-purple-400 hover:text-purple-300">
+                <a href="mailto:salimanadekunle01@gmail.com" className="text-purple-400 hover:text-purple-300">
                   <Mail size={24} />
                 </a>
               </div>
@@ -227,10 +265,10 @@ export default function Portfolio() {
                   <span className="text-gray-300">Technologies Mastered</span>
                   <span className="text-purple-400 font-semibold">9+</span>
                 </div>
-                <div className="flex items-center justify-between">
+                {/* <div className="flex items-center justify-between">
                   <span className="text-gray-300">Happy Clients</span>
-                  <span className="text-purple-400 font-semibold">30+</span>
-                </div>
+                  <span className="text-purple-400 font-semibold">3+</span>
+                </div> */}
               </div>
             </div>
           </div>
@@ -242,7 +280,7 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              My{" "}
+              My {" "}
               <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Skills
               </span>
@@ -293,38 +331,43 @@ export default function Portfolio() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((project) => (
+            {projects.map((project,index) => (
               <div
-                key={project}
+                key={index}
+
                 className="bg-slate-800/50 rounded-xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all group"
               >
                 <div className="h-48 bg-linear-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center">
-                  <Briefcase
-                    size={48}
+                  <img src={project.image}
+                  
+                  alt={project.title}
+                    // style="w:'48px'"
                     className="text-purple-400 group-hover:scale-110 transition-transform"
                   />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-semibold text-white mb-3">
-                    Project {project}
+                   {project.title}
                   </h3>
                   <p className="text-gray-400 mb-4">
-                    A full-featured web application built with Laravel & Vue.js.
+                   {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">
-                      Laravel
+                   {project.tags.map((tag)=> <span className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">
+                      {tag}
                     </span>
-                    <span className="px-2 py-1 bg-blue-500/20 text-blue-300 rounded text-sm">
+                  )}
+                   
+                    {/* <span className="px-2 py-1 bg-blue-500/20 text-blue-300 rounded text-sm">
                       Vue.js
                     </span>
                     <span className="px-2 py-1 bg-green-500/20 text-green-300 rounded text-sm">
                       PHP
-                    </span>
+                    </span> */}
                   </div>
-                  <button className="text-purple-400 hover:text-purple-300 font-medium">
+                  <a href={project.url} className="text-purple-400 hover:text-purple-300 font-medium">
                     View Project →
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -353,9 +396,9 @@ export default function Portfolio() {
               <Mail size={20} /> Get In Touch
             </Link>
 
-            <button className="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-full hover:bg-purple-400 hover:text-white transition-all flex items-center justify-center gap-2">
+            <Link href="https://github.com/salimzy"className="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-full hover:bg-purple-400 hover:text-white transition-all flex items-center justify-center gap-2">
               <Github size={20} /> View GitHub
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -364,7 +407,7 @@ export default function Portfolio() {
       <footer className="py-8 px-4 border-t border-slate-700">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-gray-400">
-            © 2025 Saliman Adekunle. Crafted with passion and precision.
+            © {new Date().getFullYear().toLocaleString()} Saliman Adekunle. Crafted with passion and precision.
           </p>
         </div>
       </footer>

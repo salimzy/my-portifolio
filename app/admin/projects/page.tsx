@@ -5,6 +5,15 @@ import { ReactElement, JSXElementConstructor, ReactNode, ReactPortal } from 'rea
 import Sidebar from '../_components/sidebar'
 
 export default async function Page() {
+type Projects = {
+  id: string
+  title  :     String
+  slug    :    String  
+  
+  createdAt: string
+}
+const res = await fetch("/api/projects")
+const data: Projects[] = await res.json()
 
   return (
    
@@ -21,6 +30,18 @@ export default async function Page() {
       </thead>
 
       <tbody>
+
+ {data.map((c)=>(
+  <tbody>
+  <td>{c.id}</td>
+  <td>{c.title}</td>
+  <td><button >edit</button></td>
+  <td><button >delete</button></td>
+  </tbody>
+ ))
+
+}
+  
 
       </tbody>
     </table>

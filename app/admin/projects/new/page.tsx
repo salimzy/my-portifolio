@@ -50,9 +50,18 @@ export default function NewProjectPage() {
         }));
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit   = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.log(formData);
+         const response = await fetch('/api/projects/new', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData),
+                    });
+       if (!response.ok) {
+                throw new Error('failed to create project ');
+            }
+
+            alert('project created successful!');
         // TODO: Send formData to your API
     };
 

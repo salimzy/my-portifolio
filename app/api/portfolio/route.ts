@@ -14,7 +14,7 @@ export async function POST(req: Request) {
 
   const data = await req.json();
 
-  const portfolio = await prisma.portfolio.create({
+  const portfolio = await prisma.project.create({
     data: {
       ...data,
       userId: session.user.id,
