@@ -353,7 +353,7 @@ export default function Portfolio() {
                    {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                   {project.tags.map((tag)=> <span className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">
+                   {project.tags.map((tag,i)=> <span  key={i} className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">
                       {tag}
                     </span>
                   )}
